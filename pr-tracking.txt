@@ -228,3 +228,4 @@ PR #595 - small change
 PR #596 - small change
 PR #598 - small change
 PR #598 - small change
+PR #598 - small documentation change

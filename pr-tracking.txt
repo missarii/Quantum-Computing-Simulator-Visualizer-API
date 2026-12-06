@@ -99,3 +99,4 @@ PR #547 - small change
 PR #550 - small change
 PR #551 - small change
 PR #552 - small documentation change
+PR #551 - small change

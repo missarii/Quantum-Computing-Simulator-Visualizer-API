@@ -38,3 +38,4 @@ PR #531 - small change
 PR #533 - small change
 PR #524 - small change
 PR #532 - small change
+PR #534 - small documentation change

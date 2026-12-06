@@ -189,3 +189,4 @@ PR #586 - small change
 PR #586 - small change
 PR #586 - small change
 PR #586 - small documentation change
+PR #584 - small change

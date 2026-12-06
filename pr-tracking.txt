@@ -20,3 +20,4 @@ PR #518 - small change
 PR #519 - small change
 PR #526 - small change
 PR #520 - small change
+PR #527 - small documentation change

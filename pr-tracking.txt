@@ -17,3 +17,4 @@ PR #523 - small documentation change
 PR #524 - small documentation change
 PR #525 - small change
 PR #518 - small change
+PR #526 - small documentation change

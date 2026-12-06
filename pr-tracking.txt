@@ -224,3 +224,5 @@ PR #590 - small change
 PR #591 - small change
 PR #592 - small change
 PR #593 - small change
+PR #594 - small change
+PR #596 - small change

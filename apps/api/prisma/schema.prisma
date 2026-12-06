@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GateType {
+  I
+  X
+  Y
+  Z
+  H
+  S
+  S_DAGTER
+  T
+  T_DAGTER
+  RX
+  RY
+  RZ
+  PHASE
+  CNOT
+  CZ
+  SWAP
+  CCX
+  CPHASE
+  FREDKIN
+}
+
+enum JobStatus {
+  PENDING
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum CircuitStatus {
+  DRAFT
+  VALIDATED
+  EXECUTED
+  ARCHIVED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  firstName    String?
+  lastName     String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  isPrivate   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Circuit {
+  id                String    @id @default(uuid())
+  name              String
+  description       String?
+  qubitCount        Int
+  classicalBitCount Int
+  status            CircuitStatus @default(DRAFT)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model SimulationJob {
+  id              String    @id @default(uuid())
+  status          JobStatus @default(PENDING)
+  shotCount       Int?
+  createdAt       DateTime @default(now())
+  completedAt     DateTime?
+}
+
+model Experiment {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

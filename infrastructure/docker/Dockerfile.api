@@ -1,0 +1,40 @@
+# Quantum Lab API Dockerfile
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package files
+COPY apps/api/package*.json ./
+COPY apps/api/tsconfig*.json ./
+COPY apps/api/prisma ./prisma
+
+# Install dependencies
+RUN npm ci --only=production && npm cache clean --force
+
+# Copy source files
+COPY apps/api/src ./src
+COPY apps/api/.env .env
+
+# Generate Prisma client
+RUN npx prisma generate
+
+# Build the application
+RUN npm run build
+
+# Production image
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+# Copy built files
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/.env .env
+
+# Expose port
+EXPOSE 3000
+
+# Run the application
+CMD ["node", "dist/main"]

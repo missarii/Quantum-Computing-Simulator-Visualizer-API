@@ -22,3 +22,4 @@ PR #526 - small change
 PR #520 - small change
 PR #521 - small change
 PR #527 - small change
+PR #522 - small change

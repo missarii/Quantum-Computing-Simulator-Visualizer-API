@@ -231,3 +231,4 @@ PR #599 - small change
 PR #599 - small change
 PR #599 - small change
 PR #599 - small documentation change
+PR #598 - small change
